@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #0b132b;
+  --color-brand-card: #1c2541;
+  --color-brand-border: #3a506b;
+  --color-brand-cyber: #00b4d8;
+  --color-brand-amber: #ffbf00;
+  --color-brand-success: #10b981;
+  --color-brand-danger: #ef4444;
+  --color-brand-text: #f0f2f5;
+  --color-brand-muted: #8c96aa;
+  
+  --shadow-glass: 0 8px 32px 0 rgba(0, 180, 216, 0.05);
+  --shadow-glass-hover: 0 8px 32px 0 rgba(0, 180, 216, 0.15);
+  --shadow-amber-glow: 0 0 20px rgba(255, 191, 0, 0.2);
+  --shadow-cyber-glow: 0 0 20px rgba(0, 180, 216, 0.2);
+  
+  --font-sans: 'Inter', 'Outfit', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition-property: color, background-color;
+    transition-duration: 300ms;
+  }
+}
+
+/* Custom Premium Glass Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b132b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1c2541;
+  border: 2px solid #0b132b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a506b;
+}
+
+/* Custom Glassmorphism Card Style */
+.glass-card {
+  background: rgba(28, 37, 65, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(58, 80, 107, 0.4);
+}
+
+.glass-card-hover {
+  transition-all: all;
+  transition-duration: 300ms;
+}
+.glass-card-hover:hover {
+  border-color: rgba(0, 180, 216, 0.5);
+  box-shadow: var(--shadow-cyber-glow);
+}
+
+/* Animated gradient backgrounds */
+.gradient-bg-animate {
+  background: linear-gradient(-45deg, #0b132b, #1c2541, #3a506b, #00b4d8);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
